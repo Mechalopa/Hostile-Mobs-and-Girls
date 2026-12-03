@@ -381,9 +381,9 @@ public class SwamperEntity extends Monster implements RangedAttackMob
 		}
 
 		@Override
-		protected boolean isValidDistance(LivingEntity attackTarget)
+		protected boolean isValidDistance(@Nullable LivingEntity attackTarget)
 		{
-			return (!this.mob.isInWaterOrBubble() || !SwamperEntity.isSuffocatingBiome(this.mob, this.level)) ? super.isValidDistance(attackTarget) : 4.0D >= this.mob.distanceToSqr(attackTarget.getX(), attackTarget.getY(), attackTarget.getZ());
+			return (!this.mob.isInWaterOrBubble() || !SwamperEntity.isSuffocatingBiome(this.mob, this.level)) ? super.isValidDistance(attackTarget) : (attackTarget != null && attackTarget.isAlive() && 4.0D >= this.mob.distanceToSqr(attackTarget.getX(), attackTarget.getY(), attackTarget.getZ()));
 		}
 	}
 

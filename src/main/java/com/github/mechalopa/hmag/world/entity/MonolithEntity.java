@@ -587,7 +587,7 @@ public class MonolithEntity extends FlyingMob implements Enemy, IBeamAttackMob
 		{
 			LivingEntity target = this.parent.getTarget();
 
-			if (target == null || !this.parent.hasLineOfSight(target))
+			if (target == null || !target.isAlive() || !this.parent.hasLineOfSight(target))
 			{
 				this.parent.setAttackPhase(MonolithEntity.AttackPhase.ROAR_END);
 				this.parent.setTarget((LivingEntity)null);
@@ -704,7 +704,7 @@ public class MonolithEntity extends FlyingMob implements Enemy, IBeamAttackMob
 		{
 			LivingEntity target = this.parent.getTarget();
 
-			if (target == null || !this.parent.hasLineOfSight(target))
+			if (target == null || !target.isAlive() || !this.parent.hasLineOfSight(target))
 			{
 				this.parent.setAttackPhase(MonolithEntity.AttackPhase.BEAM_END);
 				this.parent.setTarget((LivingEntity)null);
@@ -920,21 +920,25 @@ public class MonolithEntity extends FlyingMob implements Enemy, IBeamAttackMob
 		}
 
 		@Override
-		public boolean test(@Nullable LivingEntity livingEntityIn)
+		public boolean test(@Nullable LivingEntity livingEntity)
 		{
-			if (this.parent.getLastHurtByMob() != null && this.parent.getLastHurtByMob().equals(livingEntityIn) && !(livingEntityIn.getType() == EntityType.PLAYER && this.parent.level().getGameRules().getBoolean(GameRules.RULE_UNIVERSAL_ANGER)))
-			{
-				final double d0 = ModConfigs.cachedServer.MONOLITH_TARGET_DISTANCE;
-				return livingEntityIn.distanceToSqr(this.parent) <= d0 * d0;
-			}
-			else if (livingEntityIn.getType().is(ModTags.EntityTypeTags.MONOLITH_TARGET_BLACKLIST))
+			if (livingEntity == null)
 			{
 				return false;
 			}
-			else if (livingEntityIn instanceof Player || (livingEntityIn instanceof AbstractGolem && ModConfigs.cachedServer.MONOLITH_ATTACK_GOLEMS) || (livingEntityIn instanceof AbstractVillager && ModConfigs.cachedServer.MONOLITH_ATTACK_VILLAGERS) || (livingEntityIn.getMobType() == MobType.ILLAGER && ModConfigs.cachedServer.MONOLITH_ATTACK_ILLAGERS))
+			else if (this.parent.getLastHurtByMob() != null && this.parent.getLastHurtByMob().equals(livingEntity) && !(livingEntity.getType() == EntityType.PLAYER && this.parent.level().getGameRules().getBoolean(GameRules.RULE_UNIVERSAL_ANGER)))
 			{
 				final double d0 = ModConfigs.cachedServer.MONOLITH_TARGET_DISTANCE;
-				return livingEntityIn.distanceToSqr(this.parent) <= d0 * d0;
+				return livingEntity.distanceToSqr(this.parent) <= d0 * d0;
+			}
+			else if (livingEntity.getType().is(ModTags.EntityTypeTags.MONOLITH_TARGET_BLACKLIST))
+			{
+				return false;
+			}
+			else if (livingEntity instanceof Player || (livingEntity instanceof AbstractGolem && ModConfigs.cachedServer.MONOLITH_ATTACK_GOLEMS) || (livingEntity instanceof AbstractVillager && ModConfigs.cachedServer.MONOLITH_ATTACK_VILLAGERS) || (livingEntity.getMobType() == MobType.ILLAGER && ModConfigs.cachedServer.MONOLITH_ATTACK_ILLAGERS))
+			{
+				final double d0 = ModConfigs.cachedServer.MONOLITH_TARGET_DISTANCE;
+				return livingEntity.distanceToSqr(this.parent) <= d0 * d0;
 			}
 			else
 			{
@@ -946,9 +950,9 @@ public class MonolithEntity extends FlyingMob implements Enemy, IBeamAttackMob
 	private static class RoarTargetPredicate implements Predicate<LivingEntity>
 	{
 		@Override
-		public boolean test(@Nullable LivingEntity livingEntityIn)
+		public boolean test(@Nullable LivingEntity livingEntity)
 		{
-			return livingEntityIn.isAlive() && !(livingEntityIn.getType().is(ModTags.EntityTypeTags.MONOLITH_ROAR_IMMUNE));
+			return livingEntity != null && livingEntity.isAlive() && !(livingEntity.getType().is(ModTags.EntityTypeTags.MONOLITH_ROAR_IMMUNE));
 		}
 	}
 }

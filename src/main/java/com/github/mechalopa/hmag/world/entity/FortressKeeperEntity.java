@@ -411,7 +411,7 @@ public class FortressKeeperEntity extends Monster implements RangedAttackMob
 					attacker.setRangedAttacking(true);
 				}
 			}
-			else if (attacker.isRangedAttacking() && (attacker.distanceToSqr(this.getTarget().getX(), this.getTarget().getY(), this.getTarget().getZ()) > 16.0F * 16.0F || !attacker.getSensing().hasLineOfSight(this.getTarget())))
+			else if (attacker.isRangedAttacking() && this.getTarget() != null && this.getTarget().isAlive() && (attacker.distanceToSqr(this.getTarget().getX(), this.getTarget().getY(), this.getTarget().getZ()) > 16.0F * 16.0F || !attacker.getSensing().hasLineOfSight(this.getTarget())))
 			{
 				attacker.setRangedAttacking(false);
 			}

@@ -2,6 +2,8 @@ package com.github.mechalopa.hmag.world.entity.ai.goal;
 
 import java.util.EnumSet;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -12,6 +14,7 @@ public class RangedAttackGoal2 extends Goal
 {
 	private final Mob mob;
 	private final RangedAttackMob rangedAttackMob;
+   @Nullable
 	private LivingEntity target;
 	private int attackTime = -1;
 	private final double speedModifier;
@@ -26,22 +29,22 @@ public class RangedAttackGoal2 extends Goal
 	private boolean strafingBackwards;
 	private int strafingTime = -1;
 
-	public RangedAttackGoal2(RangedAttackMob attacker, double movespeed, int attackIntervalMin, float maxAttackDistance)
+	public RangedAttackGoal2(RangedAttackMob attacker, double speed, int attackIntervalMin, float maxAttackDistance)
 	{
-		this(attacker, movespeed, attackIntervalMin, attackIntervalMin, maxAttackDistance);
+		this(attacker, speed, attackIntervalMin, attackIntervalMin, maxAttackDistance);
 	}
 
-	public RangedAttackGoal2(RangedAttackMob attacker, double movespeed, int attackIntervalMin, int attackIntervalMax, float maxAttackDistance)
+	public RangedAttackGoal2(RangedAttackMob attacker, double speed, int attackIntervalMin, int attackIntervalMax, float maxAttackDistance)
 	{
-		this(attacker, movespeed, attackIntervalMin, attackIntervalMax, maxAttackDistance, maxAttackDistance, false);
+		this(attacker, speed, attackIntervalMin, attackIntervalMax, maxAttackDistance, maxAttackDistance, false);
 	}
 
-	public RangedAttackGoal2(RangedAttackMob attacker, double movespeed, int attackIntervalMin, int attackIntervalMax, float maxAttackDistance, boolean canStrafe)
+	public RangedAttackGoal2(RangedAttackMob attacker, double speed, int attackIntervalMin, int attackIntervalMax, float maxAttackDistance, boolean canStrafe)
 	{
-		this(attacker, movespeed, attackIntervalMin, attackIntervalMax, maxAttackDistance, maxAttackDistance, canStrafe);
+		this(attacker, speed, attackIntervalMin, attackIntervalMax, maxAttackDistance, maxAttackDistance, canStrafe);
 	}
 
-	public RangedAttackGoal2(RangedAttackMob attacker, double movespeed, int attackIntervalMin, int attackIntervalMax, float maxAttackDistance, float minAttackDistance, boolean canStrafe)
+	public RangedAttackGoal2(RangedAttackMob attacker, double speed, int attackIntervalMin, int attackIntervalMax, float maxAttackDistance, float minAttackDistance, boolean canStrafe)
 	{
 		if (!(attacker instanceof LivingEntity))
 		{
@@ -51,7 +54,7 @@ public class RangedAttackGoal2 extends Goal
 		{
 			this.rangedAttackMob = attacker;
 			this.mob = (Mob)attacker;
-			this.speedModifier = movespeed;
+			this.speedModifier = speed;
 			this.attackIntervalMin = attackIntervalMin;
 			this.attackIntervalMax = attackIntervalMax;
 			this.attackRadius = maxAttackDistance;
@@ -189,6 +192,7 @@ public class RangedAttackGoal2 extends Goal
 		return this.attackTime;
 	}
 
+	@Nullable
 	public LivingEntity getTarget()
 	{
 		return this.target;

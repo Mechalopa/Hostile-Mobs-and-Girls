@@ -317,12 +317,12 @@ public class SpiderNestEntity extends Monster
 		private final int maxSpawn;
 		private final TargetingConditions caveSpiderCountTargeting = TargetingConditions.forNonCombat().range(12.0D).ignoreLineOfSight().ignoreInvisibilityTesting();
 
-		public MeleeAttackAndSummonGoal(SpiderNestEntity mob, double speedIn, boolean useLongMemory, int intervalIn, float radiusIn, int maxSpawnIn)
+		public MeleeAttackAndSummonGoal(SpiderNestEntity mob, double speed, boolean useLongMemory, int interval, float radius, int maxSpawn)
 		{
-			super(mob, speedIn, useLongMemory, 0.625F);
-			this.summonInterval = intervalIn;
-			this.summonRadius = radiusIn;
-			this.maxSpawn = maxSpawnIn;
+			super(mob, speed, useLongMemory, 0.625F);
+			this.summonInterval = interval;
+			this.summonRadius = radius;
+			this.maxSpawn = maxSpawn;
 		}
 
 		@Override
@@ -339,29 +339,33 @@ public class SpiderNestEntity extends Monster
 			{
 				SpiderNestEntity attacker = SpiderNestEntity.this;
 				LivingEntity target = attacker.getTarget();
-				double d0 = attacker.distanceToSqr(target.getX(), target.getY(), target.getZ());
 
-				if (d0 <= this.summonRadius * this.summonRadius && attacker.hasLineOfSight(target))
+				if (target != null && target.isAlive())
 				{
-					if (attacker.getSummonDelay() == -1)
-					{
-						this.resetTimer(attacker);
-					}
+					double d0 = attacker.distanceToSqr(target.getX(), target.getY(), target.getZ());
 
-					if (attacker.getSummonDelay() > 0)
+					if (d0 <= this.summonRadius * this.summonRadius && attacker.hasLineOfSight(target))
 					{
-						attacker.setSummonDelay(attacker.getSummonDelay() - 1);
-					}
-					else
-					{
-						if (attacker.level().getNearbyEntities(CaveSpider.class, this.caveSpiderCountTargeting, attacker, attacker.getBoundingBox().inflate(12.0D)).size() >= 6)
+						if (attacker.getSummonDelay() == -1)
 						{
-							attacker.setSummonDelay(20);
+							this.resetTimer(attacker);
+						}
+
+						if (attacker.getSummonDelay() > 0)
+						{
+							attacker.setSummonDelay(attacker.getSummonDelay() - 1);
 						}
 						else
 						{
-							attacker.summonSpider((ServerLevel)attacker.level(), attacker, target, attacker.getRandom(), 1 + attacker.getRandom().nextInt(this.maxSpawn));
-							this.resetTimer(attacker);
+							if (attacker.level().getNearbyEntities(CaveSpider.class, this.caveSpiderCountTargeting, attacker, attacker.getBoundingBox().inflate(12.0D)).size() >= 6)
+							{
+								attacker.setSummonDelay(20);
+							}
+							else
+							{
+								attacker.summonSpider((ServerLevel)attacker.level(), attacker, target, attacker.getRandom(), 1 + attacker.getRandom().nextInt(this.maxSpawn));
+								this.resetTimer(attacker);
+							}
 						}
 					}
 				}
@@ -370,9 +374,9 @@ public class SpiderNestEntity extends Monster
 			super.tick();
 		}
 
-		private void resetTimer(SpiderNestEntity attackerIn)
+		private void resetTimer(SpiderNestEntity attacker)
 		{
-			attackerIn.setSummonDelay(this.summonInterval + attackerIn.getRandom().nextInt(this.summonInterval / 2));
+			attacker.setSummonDelay(this.summonInterval + attacker.getRandom().nextInt(this.summonInterval / 2));
 		}
 	}
 }

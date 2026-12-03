@@ -5,6 +5,8 @@ import java.util.EnumSet;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import org.checkerframework.checker.nullness.qual.NonNull;
+
 import com.github.mechalopa.hmag.util.ModUtils;
 
 import net.minecraft.core.BlockPos;
@@ -185,7 +187,7 @@ public abstract class AbstractFlyingMonsterEntity extends Monster
 		{
 			LivingEntity livingentity = AbstractFlyingMonsterEntity.this.getTarget();
 
-			if (AbstractFlyingMonsterEntity.this.hasLineOfSight(livingentity) || AbstractFlyingMonsterEntity.this.getAttackPhase() != 0)
+			if (livingentity != null && (AbstractFlyingMonsterEntity.this.hasLineOfSight(livingentity) || AbstractFlyingMonsterEntity.this.getAttackPhase() != 0))
 			{
 				Vec3 vec3 = livingentity.getEyePosition();
 				AbstractFlyingMonsterEntity.this.moveControl.setWantedPosition(vec3.x, vec3.y - 0.75D, vec3.z, this.moveSpeed);
@@ -211,7 +213,7 @@ public abstract class AbstractFlyingMonsterEntity extends Monster
 			AbstractFlyingMonsterEntity attacker = AbstractFlyingMonsterEntity.this;
 			LivingEntity target = attacker.getTarget();
 
-			if (target != null)
+			if (target != null && target.isAlive())
 			{
 				this.attackTime = Math.max(this.attackTime - 1, 0);
 				attacker.getLookControl().setLookAt(target, 30.0F, 30.0F);
@@ -247,7 +249,7 @@ public abstract class AbstractFlyingMonsterEntity extends Monster
 			}
 		}
 
-		protected double getAttackReachSqr(LivingEntity attackTarget)
+		protected double getAttackReachSqr(@NonNull LivingEntity attackTarget)
 		{
 			return AbstractFlyingMonsterEntity.this.getBbWidth() * 2.0F * AbstractFlyingMonsterEntity.this.getBbWidth() * 2.0F + attackTarget.getBbWidth();
 		}

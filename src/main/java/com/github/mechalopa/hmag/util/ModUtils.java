@@ -18,7 +18,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
@@ -212,30 +211,6 @@ public class ModUtils
 		}
 
 		return Mth.lerp(f2, f, f1);
-	}
-
-	public static ItemStack getPlayerInventoryItem(@Nonnull Player player, Predicate<ItemStack> predicate)
-	{
-		ItemStack stack = getHeldItem(player, predicate);
-
-		if (!stack.isEmpty())
-		{
-			return stack;
-		}
-		else
-		{
-			for (int i = 0; i < player.getInventory().getContainerSize(); ++i)
-			{
-				ItemStack stack1 = player.getInventory().getItem(i);
-
-				if (predicate.test(stack1))
-				{
-					return stack1;
-				}
-			}
-
-			return ItemStack.EMPTY;
-		}
 	}
 
 	public static ItemStack getHeldItem(@Nonnull LivingEntity livingEntity, @Nonnull Item item)

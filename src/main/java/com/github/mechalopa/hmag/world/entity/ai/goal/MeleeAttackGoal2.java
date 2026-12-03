@@ -1,5 +1,7 @@
 package com.github.mechalopa.hmag.world.entity.ai.goal;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -11,20 +13,20 @@ public class MeleeAttackGoal2 extends MeleeAttackGoal
 	private boolean useRaiseArm;
 	private int raiseArmTicks;
 
-	public MeleeAttackGoal2(PathfinderMob mob, double speedIn, boolean useLongMemory)
+	public MeleeAttackGoal2(PathfinderMob mob, double speed, boolean useLongMemory)
 	{
-		this(mob, speedIn, useLongMemory, -1.0F);
+		this(mob, speed, useLongMemory, -1.0F);
 	}
 
-	public MeleeAttackGoal2(PathfinderMob mob, double speedIn, boolean useLongMemory, float reachScaleIn)
+	public MeleeAttackGoal2(PathfinderMob mob, double speed, boolean useLongMemory, float reachScale)
 	{
-		this(mob, speedIn, useLongMemory, reachScaleIn, -1.0F);
+		this(mob, speed, useLongMemory, reachScale, -1.0F);
 	}
 
-	public MeleeAttackGoal2(PathfinderMob mob, double speedIn, boolean useLongMemory, float reachScaleIn, float maxAttackDistance)
+	public MeleeAttackGoal2(PathfinderMob mob, double speed, boolean useLongMemory, float reachScale, float maxAttackDistance)
 	{
-		super(mob, speedIn, useLongMemory);
-		this.reachScale = reachScaleIn;
+		super(mob, speed, useLongMemory);
+		this.reachScale = reachScale;
 		this.maxAttackDistance = maxAttackDistance;
 	}
 
@@ -102,8 +104,15 @@ public class MeleeAttackGoal2 extends MeleeAttackGoal
 		}
 	}
 
-	protected boolean isValidDistance(LivingEntity attackTarget)
+	protected boolean isValidDistance(@Nullable LivingEntity attackTarget)
 	{
-		return this.maxAttackDistance <= 0.0F || ((double)this.maxAttackDistance * (double)this.maxAttackDistance) >= this.mob.distanceToSqr(attackTarget.getX(), attackTarget.getY(), attackTarget.getZ());
+		if (attackTarget == null || !attackTarget.isAlive())
+		{
+			return false;
+		}
+		else
+		{
+			return this.maxAttackDistance <= 0.0F || ((double)this.maxAttackDistance * (double)this.maxAttackDistance) >= this.mob.distanceToSqr(attackTarget.getX(), attackTarget.getY(), attackTarget.getZ());
+		}
 	}
 }

@@ -881,7 +881,11 @@ public class SavagefangEntity extends Monster
 		@Override
 		public boolean test(@Nullable LivingEntity livingEntity)
 		{
-			if (this.parent.isWashedAshore() || livingEntity.getType().is(ModTags.EntityTypeTags.SAVAGEFANG_TARGET_BLACKLIST))
+			if (livingEntity == null)
+			{
+				return false;
+			}
+			else if (this.parent.isWashedAshore() || livingEntity.getType().is(ModTags.EntityTypeTags.SAVAGEFANG_TARGET_BLACKLIST))
 			{
 				return false;
 			}

@@ -16,10 +16,10 @@ public class HurtByTargetGoal2 extends TargetGoal
 	private int timestamp;
 	private final Class<?>[] toIgnoreDamage;
 
-	public HurtByTargetGoal2(Mob mob, Class<?>... toIgnoreDamageIn)
+	public HurtByTargetGoal2(Mob mob, Class<?>... toIgnoreDamage)
 	{
 		super(mob, true);
-		this.toIgnoreDamage = toIgnoreDamageIn;
+		this.toIgnoreDamage = toIgnoreDamage;
 		this.setFlags(EnumSet.of(Goal.Flag.TARGET));
 	}
 
