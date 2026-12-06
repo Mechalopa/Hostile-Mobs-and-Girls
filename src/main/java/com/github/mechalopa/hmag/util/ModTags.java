@@ -1,5 +1,7 @@
 package com.github.mechalopa.hmag.util;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
@@ -177,12 +179,12 @@ public class ModTags
 		return TagKey.create(Registries.STRUCTURE, ModUtils.createHMaGRL(name));
 	}
 
-	public static boolean checkTagContains(Enchantment enchantment, TagKey<Enchantment> tag)
+	public static boolean checkTagContains(@Nullable Enchantment enchantment, @Nullable TagKey<Enchantment> tag)
 	{
 		return enchantment != null && tag != null && ForgeRegistries.ENCHANTMENTS.getHolder(enchantment).orElseThrow().is(tag);
 	}
 
-	public static boolean checkTagContains(MobEffect effect, TagKey<MobEffect> tag)
+	public static boolean checkTagContains(@Nullable MobEffect effect, @Nullable TagKey<MobEffect> tag)
 	{
 		return effect != null && tag != null && ForgeRegistries.MOB_EFFECTS.getHolder(effect).orElseThrow().is(tag);
 	}

@@ -181,7 +181,7 @@ public class ModClientUtils
 		part.zScale = 1.0F + scale;
 	}
 
-	public static float[] getRainbowColors(Entity entity, float partialTicks)
+	public static float[] getRainbowColors(@Nonnull Entity entity, float partialTicks)
 	{
 		final int i = entity.tickCount / 25 + entity.getId();
 		final int j = DyeColor.values().length;

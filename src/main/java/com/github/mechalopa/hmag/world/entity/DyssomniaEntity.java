@@ -303,7 +303,7 @@ public class DyssomniaEntity extends FlyingMob implements Enemy
 	}
 
 	public static final Predicate<Entity> INSOMNIA = (p) -> {
-		if (p != null && p instanceof ServerPlayer && !p.isSpectator() && !((ServerPlayer)p).isCreative())
+		if (p instanceof ServerPlayer && !p.isSpectator() && !((ServerPlayer)p).isCreative())
 		{
 			ServerStatsCounter serverstatscounter = ((ServerPlayer)p).getStats();
 			int i = Mth.clamp(serverstatscounter.getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST)), 1, Integer.MAX_VALUE);
