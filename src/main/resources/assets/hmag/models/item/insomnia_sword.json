@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "hmag:item/insomnia_sword"
+    "layer0": "hmag:item/insomnia_sword_0"
   },
   "overrides": [
     {

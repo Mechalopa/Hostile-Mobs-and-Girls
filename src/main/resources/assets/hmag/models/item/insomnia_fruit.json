@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "hmag:item/insomnia_fruit"
+    "layer0": "hmag:item/insomnia_fruit_0"
   },
   "overrides": [
     {
