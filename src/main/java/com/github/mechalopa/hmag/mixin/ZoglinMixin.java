@@ -14,7 +14,7 @@ import net.minecraft.world.entity.monster.Zoglin;
 public abstract class ZoglinMixin
 {
 	@Inject(method = "Lnet/minecraft/world/entity/monster/Zoglin;isTargetable(Lnet/minecraft/world/entity/LivingEntity;)Z", at = @At(value = "HEAD"), cancellable = true)
-	public void hmag_isTargetable(LivingEntity livingentity, CallbackInfoReturnable<Boolean> cir)
+	public void hmag$isTargetable(LivingEntity livingentity, CallbackInfoReturnable<Boolean> cir)
 	{
 		if (livingentity != null && livingentity instanceof CreeperGirlEntity)
 		{

@@ -14,7 +14,7 @@ import net.minecraft.world.entity.animal.IronGolem;
 public abstract class IronGolemMixin
 {
 	@Inject(method = "Lnet/minecraft/world/entity/animal/IronGolem;canAttackType(Lnet/minecraft/world/entity/EntityType;)Z", at = @At(value = "HEAD"), cancellable = true)
-	public void hmag_canAttackType(EntityType<?> type, CallbackInfoReturnable<Boolean> cir)
+	public void hmag$canAttackType(EntityType<?> type, CallbackInfoReturnable<Boolean> cir)
 	{
 		if (type == ModEntityTypes.CREEPER_GIRL.get())
 		{

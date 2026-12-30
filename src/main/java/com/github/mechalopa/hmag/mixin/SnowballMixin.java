@@ -18,7 +18,7 @@ public abstract class SnowballMixin
 	private int additionalDamage = 0;
 
 	@Inject(method = "Lnet/minecraft/world/entity/projectile/Snowball;onHitEntity(Lnet/minecraft/world/phys/EntityHitResult;)V", at = @At(value = "INVOKE", target="Lnet/minecraft/world/phys/EntityHitResult;getEntity()Lnet/minecraft/world/entity/Entity;"), locals = LocalCapture.CAPTURE_FAILEXCEPTION)
-	public void hmag_onHitEntity(EntityHitResult entityHitResult, CallbackInfo info)
+	public void hmag$onHitEntity(EntityHitResult entityHitResult, CallbackInfo ci)
 	{
 		this.additionalDamage = entityHitResult != null && entityHitResult.getEntity() != null && entityHitResult.getEntity().getType().is(ModTags.EntityTypeTags.SNOWBALL_HURTS_TYPES) ? 3 : 0;
 	}

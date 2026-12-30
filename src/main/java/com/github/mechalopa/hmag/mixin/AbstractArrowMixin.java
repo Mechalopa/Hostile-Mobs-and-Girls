@@ -18,7 +18,7 @@ public abstract class AbstractArrowMixin
 	private boolean hitEnder = false;
 
 	@Inject(method = "Lnet/minecraft/world/entity/projectile/AbstractArrow;onHitEntity(Lnet/minecraft/world/phys/EntityHitResult;)V", at = @At(value = "INVOKE", target="Lnet/minecraft/world/phys/EntityHitResult;getEntity()Lnet/minecraft/world/entity/Entity;"), locals = LocalCapture.CAPTURE_FAILEXCEPTION)
-	public void hmag_onHitEntity(EntityHitResult entityHitResult, CallbackInfo info)
+	public void hmag$onHitEntity(EntityHitResult entityHitResult, CallbackInfo ci)
 	{
 		this.hitEnder = entityHitResult != null && entityHitResult.getEntity() != null && entityHitResult.getEntity() instanceof EnderExecutorEntity;
 	}

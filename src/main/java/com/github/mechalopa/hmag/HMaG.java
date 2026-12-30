@@ -29,7 +29,6 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 public class HMaG
 {
 	public static final String MODID = "hmag";
-
 	public static final Logger LOGGER = LogManager.getLogger();
 
 	@SuppressWarnings("removal")

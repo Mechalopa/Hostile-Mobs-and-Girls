@@ -531,6 +531,22 @@
     {
       "id": "ultramarine:blue_and_white_porcelain_upgrade_smithing_template",
       "required": false
+    },
+    {
+      "id": "composite_material:etherite_upgrade_smithing_template",
+      "required": false
+    },
+    {
+      "id": "composite_material:evolutium_smithing_template",
+      "required": false
+    },
+    {
+      "id": "composite_material:primitive_upgrade_smithing_template",
+      "required": false
+    },
+    {
+      "id": "composite_material:vanitatium_upgrade_smithing_template",
+      "required": false
     }
   ]
 }
